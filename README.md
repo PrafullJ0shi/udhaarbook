@@ -70,6 +70,9 @@ All figures from this repository on 11 Dec 2026.
   `index.html`, `sw.js`; plus 51,907 bytes of vendored QR library and 65,616 bytes of fonts.
 - Every colour pair in [DESIGN.md](DESIGN.md) passes WCAG AA (lowest ratio 5.33:1,
   `npm run contrast`).
+- Lighthouse 13.8.0 on the live site (default mobile profile): Performance 100, Accessibility 100,
+  Best Practices 100, SEO 100; first contentful paint 0.9 s, total blocking time 30 ms,
+  layout shift 0, page weight 67 KiB. The same smoke test below also passes against the live URL.
 - A real-Chrome smoke test ([e2e/smoke.mjs](e2e/smoke.mjs)) adds entries by typing and in Hindi,
   reloads, reads the reminder link, and reloads again with the network off: 8 checks, 0 errors.
 
