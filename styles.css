@@ -82,3 +82,5 @@ dialog h2 { margin-bottom: var(--s2); }
 #toast.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .quick, .row-actions, header.bar a { display: none; } }
+
+.quick input#quick { min-width: 0; }

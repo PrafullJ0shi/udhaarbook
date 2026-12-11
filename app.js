@@ -78,7 +78,7 @@ function quickBar({ customerId, onDone }) {
       rec.start();
     },
   }, "Mic");
-  const lang = h("select", { "aria-label": "Voice language", style: "width:auto;flex:none", onchange: (e) => { voiceLang = e.target.value; localStorage.setItem("udhaarbook.voiceLang", voiceLang); } },
+  const lang = h("select", { "aria-label": "Voice language", style: "width:96px;flex:none;padding:0 8px", onchange: (e) => { voiceLang = e.target.value; localStorage.setItem("udhaarbook.voiceLang", voiceLang); } },
     h("option", { value: "hi-IN", selected: voiceLang === "hi-IN" }, "हिन्दी"),
     h("option", { value: "en-IN", selected: voiceLang === "en-IN" }, "English"));
   return h("div", {},
@@ -118,7 +118,7 @@ function openDraft(draft, onDone) {
   };
   dlg.replaceChildren(
     h("h2", {}, "Check this entry"),
-    draft.heard ? h("div", { class: "draft" }, `Heard: “${draft.heard}”`) : null,
+    draft.heard ? h("div", { class: "draft" }, `Heard: “${draft.heard}”`) : "",
     h("label", { for: "d-cust" }, "Customer"), sel,
     h("label", { for: "d-name" }, "Or new customer"), nameIn,
     seg,
@@ -217,7 +217,7 @@ function viewRemind(id) {
     ta.value = text;
     let qr = null;
     if (ok) { const q = qrcode(0, "M"); q.addData(link); q.make(); qr = h("div", { class: "qr", role: "img", "aria-label": `UPI QR code for ${formatINR(bal)}` }); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
-    out.replaceChildren(
+    out.replaceChildren(...[
       h("div", { class: "seg", role: "group", "aria-label": "Language" },
         h("button", { type: "button", "aria-pressed": String(remindLang === "en"), onclick: () => { remindLang = "en"; paint(); } }, "English"),
         h("button", { type: "button", "aria-pressed": String(remindLang === "hi"), onclick: () => { remindLang = "hi"; paint(); } }, "हिन्दी")),
@@ -227,7 +227,8 @@ function viewRemind(id) {
         h("button", { class: "btn", type: "button", onclick: async () => { try { await navigator.clipboard.writeText(ta.value); toast("Copied"); } catch { ta.select(); toast("Select and copy"); } } }, "Copy"),
         navigator.share ? h("button", { class: "btn", type: "button", onclick: () => navigator.share({ text: ta.value }).catch(() => {}) }, "Share") : null,
         h("a", { class: "btn", style: "display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit", href: whatsappUrl(c.phone, ta.value), target: "_blank", rel: "noopener" }, "Open WhatsApp")),
-      qr ? h("div", {}, h("label", {}, "Customer scans this to pay"), qr, h("p", { class: "muted mono" }, link)) : null);
+      qr ? h("div", {}, h("label", {}, "Customer scans this to pay"), qr, h("p", { class: "muted mono", style: "overflow-wrap:anywhere" }, link)) : null,
+    ].filter(Boolean));
   };
   paint();
   return h("div", {},
