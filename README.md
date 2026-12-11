@@ -66,7 +66,7 @@ Open http://localhost:8080. There is nothing to install: no `npm install` step, 
 All figures from this repository on 11 Dec 2026.
 
 - **33** unit tests pass in about 0.1 s (`npm test`).
-- Application code: **48,000 bytes** unminified across `app.js`, `src/`, `styles.css`,
+- Application code: **47,538 bytes** unminified across `app.js`, `src/`, `styles.css`,
   `index.html`, `sw.js`; plus 51,907 bytes of vendored QR library and 65,616 bytes of fonts.
 - Every colour pair in [DESIGN.md](DESIGN.md) passes WCAG AA (lowest ratio 5.33:1,
   `npm run contrast`).
