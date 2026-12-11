@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>udhaarbook: credit ledger for small shops</title>
+  <meta name="description" content="Offline-first udhaar khata for small shops. Add entries by typing or by Hindi and English voice, see running balances, send UPI reminders. Data stays on your phone.">
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="udhaarbook">
+  <meta property="og:description" content="Offline-first credit ledger for small shops. Voice entry in Hindi and English, UPI reminders, no backend.">
+  <meta property="og:image" content="https://prafullj0shi.github.io/udhaarbook/docs/assets/social-preview.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <div id="app" role="main" aria-live="polite"></div>
+  <noscript>udhaarbook needs JavaScript. Nothing is sent anywhere.</noscript>
+  <dialog id="dlg"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
